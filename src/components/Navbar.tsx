@@ -19,10 +19,13 @@ function Navbar() {
             <Link href="/dashboard">
               Dashboard
             </Link>
-            <p>{session.user.name}</p>
-            <button onClick={() => signOut()} className="bg-amber-600 px-3 py-2 rounded" >
-              Sign out
-            </button>
+            <p>{session.user.name} {session.user.email}</p>
+            <img src={session.user.image} alt="" className="w-10 h-10 rounded-full cursor pointer" />
+
+            <button onClick={async() => await signOut({callbackUrl: "/",})} className="bg-amber-600 px-3 py-2 rounded" >
+            Sign out
+          </button>
+            
         </div>
         ) : (
           <button onClick={() => signIn()} className="bg-amber-600 px-3 py-2 rounded" >
